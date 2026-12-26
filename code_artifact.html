@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雨天誰當家？｜互動情境繪本形象網站</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EE',
+            paper: '#FFFDF8',
+            rain: {
+              50: '#EEF3F7',
+              100: '#DCE6EE',
+              200: '#BBD0DF',
+              400: '#6F90A9',
+              600: '#42607A',
+              800: '#1F2A38',
+              900: '#151E29',
+            },
+            coat: {
+              light: '#FCE49C',
+              DEFAULT: '#F4C95D',
+              dark: '#E6B84C',
+              deep: '#C99829',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            storybook: '0 12px 32px -8px rgba(31, 42, 56, 0.12)',
+            card: '0 8px 24px -6px rgba(31, 42, 56, 0.08)',
+            btn: '0 6px 0 #C99829',
+            'btn-hover': '0 4px 0 #C99829',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: "Noto Sans TC", Inter, system-ui, -apple-system, sans-serif;
+      background-color: #FAF6EE;
+      color: #1F2A38;
+      overflow-x: hidden;
+    }
+
+    /* 細緻紙張紋理感背景 */
+    .paper-bg {
+      background-color: #FAF6EE;
+      background-image: radial-gradient(rgba(31, 42, 56, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Hero 柔和雨霧漸層 */
+    .hero-gradient {
+      background: linear-gradient(160deg, #E3ECF3 0%, #EEF3F7 48%, #FAF6EE 100%);
+    }
+
+    /* 繪本封面浮動動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* 亮黃色立體按鍵回饋 */
+    .cta-button {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .cta-button:hover {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 #C99829;
+      background-color: #E6B84C;
+    }
+    .cta-button:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #C99829;
+    }
+  </style>
+</head>
+<body class="paper-bg antialiased selection:bg-coat selection:text-rain-900">
+
+  <!-- 1. 頂部導覽列 (Navbar) -->
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-rain-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- 左側 Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-2xl bg-coat flex items-center justify-center shadow-sm border border-coat-deep/40 group-hover:scale-105 transition-transform">
+          <!-- 可愛小雨衣 / 雨滴 SVG 圖示 -->
+          <svg class="w-6 h-6 text-rain-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5C12 2.5 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z" fill="#FFFDF8" />
+            <circle cx="9.5" cy="14" r="0.8" fill="currentColor" />
+            <circle cx="14.5" cy="14" r="0.8" fill="currentColor" />
+            <path d="M10.5 16.5c.8.7 2.2.7 3 0" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-lg sm:text-xl font-black tracking-wide text-rain-800">雨天誰當家？</span>
+          <span class="hidden sm:block text-[11px] font-medium text-rain-600 tracking-wider">互動情境繪本</span>
+        </div>
+      </a>
+
+      <!-- 右側快速導覽 + 開始遊玩按鈕 -->
+      <nav class="flex items-center gap-2 sm:gap-6">
+        <a href="#origin" class="hidden md:inline-block text-sm font-medium text-rain-600 hover:text-rain-900 transition-colors">故事緣起</a>
+        <a href="#features" class="hidden md:inline-block text-sm font-medium text-rain-600 hover:text-rain-900 transition-colors">核心特色</a>
+        <a href="#scenes" class="hidden md:inline-block text-sm font-medium text-rain-600 hover:text-rain-900 transition-colors">場景一覽</a>
+        <a href="#about" class="hidden md:inline-block text-sm font-medium text-rain-600 hover:text-rain-900 transition-colors">關於製作</a>
+
+        <a href="https://kikidai1208-dev.github.io/Rainy_day/" target="_blank" rel="noopener noreferrer"
+           class="cta-button inline-flex items-center gap-2 bg-coat text-rain-900 font-bold text-sm sm:text-base px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border-2 border-rain-800/15 shadow-btn">
+          <span>開始遊玩</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Hero 主視覺區塊 -->
+  <section id="top" class="relative hero-gradient overflow-hidden border-b border-rain-200/60">
+    <!-- 動態雨絲 Canvas 背景 -->
+    <canvas id="hero-rain-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- 左側文案 -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-paper/90 border border-rain-200 text-rain-600 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm mb-5">
+          <span class="w-2 h-2 rounded-full bg-coat-dark animate-pulse"></span>
+          國小校園雨天安全互動教材
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-rain-800 tracking-tight leading-tight mb-4">
+          雨天誰當家？
+        </h1>
+
+        <p class="text-lg sm:text-xl font-bold text-rain-600 mb-5">
+          互動情境繪本｜在每一個下雨的早晨，學習校園安全與雨具收納
+        </p>
+
+        <p class="text-base sm:text-lg text-rain-800/85 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+          當雨傘可能戳傷同學、雨衣又難以穿脫與收納時，你會怎麼選擇？透過 2D 橫向移動與關鍵情境抉擇，跟著主角走過熟悉的雨天上學路，在故事中思考並建立安全的校園生活習慣。
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="https://kikidai1208-dev.github.io/Rainy_day/" target="_blank" rel="noopener noreferrer"
+             class="cta-button w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-coat text-rain-900 font-black text-lg px-8 py-4 rounded-2xl border-2 border-rain-800/15 shadow-btn">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+            <span>立即進入遊戲</span>
+          </a>
+
+          <a href="#origin"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-paper/90 hover:bg-white text-rain-800 font-bold text-base px-7 py-4 rounded-2xl border-2 border-rain-200 transition-colors shadow-sm">
+            <span>了解故事介紹</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 右側插畫感繪本封面預覽卡片 -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="animate-float relative w-full max-w-sm bg-paper rounded-3xl p-5 sm:p-6 shadow-storybook border-4 border-white ring-1 ring-rain-200/80">
+          <!-- 頂部裝飾標籤 -->
+          <div class="flex items-center justify-between text-xs font-bold text-rain-600 mb-3">
+            <span class="bg-rain-50 px-3 py-1 rounded-full">STORYBOOK</span>
+            <span class="bg-coat-light/70 text-rain-800 px-3 py-1 rounded-full">多重結局體驗</span>
+          </div>
+
+          <!-- 繪本封面插畫（雨傘 vs 黃色雨衣的兩難意象 SVG） -->
+          <div class="relative rounded-2xl bg-gradient-to-b from-rain-100 via-rain-50 to-cream border border-rain-200/80 aspect-[4/4.2] flex flex-col items-center justify-center overflow-hidden p-4">
+            <!-- 背景雲朵 -->
+            <svg class="absolute top-4 left-4 w-20 h-12 text-white/90" viewBox="0 0 64 40" fill="currentColor">
+              <path d="M18 36h30a12 12 0 0 0 2-23.8A16 16 0 0 0 20 8a13 13 0 0 0-2 28Z" />
+            </svg>
+            <svg class="absolute top-8 right-5 w-16 h-10 text-white/80" viewBox="0 0 64 40" fill="currentColor">
+              <path d="M18 36h30a12 12 0 0 0 2-23.8A16 16 0 0 0 20 8a13 13 0 0 0-2 28Z" />
+            </svg>
+
+            <!-- 中央對比 SVG：黃色雨衣 & 雨傘 -->
+            <svg class="w-full h-56 drop-shadow-sm" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 地面水窪 -->
+              <ellipse cx="130" cy="172" rx="95" ry="14" fill="#BBD0DF" opacity="0.55" />
+              <ellipse cx="122" cy="172" rx="52" ry="7" fill="#DCE6EE" opacity="0.8" />
+
+              <!-- 左側：雨傘意象 -->
+              <g transform="translate(22, 34)">
+                <path d="M12 52C12 25 32 10 56 10C80 10 100 25 100 52H12Z" fill="#6F90A9" stroke="#1F2A38" stroke-width="3" stroke-linejoin="round" />
+                <path d="M56 10C46 24 44 38 44 52" stroke="#DCE6EE" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                <path d="M56 52V104C56 112 45 112 45 104" stroke="#1F2A38" stroke-width="4" stroke-linecap="round" />
+                <circle cx="56" cy="7" r="3" fill="#1F2A38" />
+                <text x="56" y="132" text-anchor="middle" fill="#42607A" font-size="13" font-weight="700">撐雨傘</text>
+              </g>
+
+              <!-- 中央分隔問號 -->
+              <g transform="translate(130, 82)">
+                <circle cx="0" cy="0" r="16" fill="#FFFDF8" stroke="#1F2A38" stroke-width="2.5" />
+                <text x="0" y="5" text-anchor="middle" fill="#1F2A38" font-size="16" font-weight="900">?</text>
+              </g>
+
+              <!-- 右側：黃色雨衣意象 -->
+              <g transform="translate(142, 26)">
+                <!-- 帽子 -->
+                <path d="M44 20C30 20 22 32 22 46H66C66 32 58 20 44 20Z" fill="#F4C95D" stroke="#1F2A38" stroke-width="3" stroke-linejoin="round" />
+                <!-- 臉部 -->
+                <circle cx="44" cy="44" r="14" fill="#FFE6D5" stroke="#1F2A38" stroke-width="2.5" />
+                <circle cx="39" cy="43" r="2" fill="#1F2A38" />
+                <circle cx="49" cy="43" r="2" fill="#1F2A38" />
+                <path d="M41 49C42.5 51 45.5 51 47 49" stroke="#1F2A38" stroke-width="2" stroke-linecap="round" />
+                <!-- 雨衣身體 -->
+                <path d="M24 58L10 112H78L64 58H24Z" fill="#F4C95D" stroke="#1F2A38" stroke-width="3" stroke-linejoin="round" />
+                <!-- 雨衣蝴蝶結 -->
+                <path d="M44 62L36 58M44 62L52 58M44 62L39 70M44 62L49 70" stroke="#C99829" stroke-width="2.5" stroke-linecap="round" />
+                <text x="44" y="140" text-anchor="middle" fill="#1F2A38" font-size="13" font-weight="700">穿雨衣</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-4 text-center">
+            <h2 class="text-lg font-black text-rain-800">《雨天誰當家？》</h2>
+            <p class="text-xs text-rain-600 mt-1">適合電腦、平板與手機直接遊玩</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 企劃緣起 / 雨天上學的兩難 -->
+  <section id="origin" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase text-rain-600 bg-rain-100 px-3.5 py-1 rounded-full mb-3">
+        THEME &amp; ORIGIN
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black text-rain-800 mb-4">
+        雨天上學的兩難
+      </h2>
+      <p class="text-rain-600 leading-relaxed">
+        許多國小為了維護校園安全，規定學生進入校園後須改穿雨衣。但單純禁止雨傘，真的就能解決雨天校園裡的所有不便與危險嗎？
+      </p>
+    </div>
+
+    <!-- 左右對照卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10">
+      <!-- 撐雨傘的風險 -->
+      <div class="bg-paper rounded-3xl p-7 sm:p-8 shadow-card border border-rain-200/80 flex flex-col">
+        <div class="w-12 h-12 rounded-2xl bg-rain-100 text-rain-600 flex items-center justify-center mb-5">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-black text-rain-800 mb-3">撐雨傘的風險</h3>
+        <ul class="space-y-3 text-rain-800/85 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-rain-400 shrink-0"></span>
+            <span>走廊、樓梯與出入口人潮聚集，容易不慎碰撞或戳傷同學。</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-rain-400 shrink-0"></span>
+            <span>雨傘遮蔽視線，行進時難以注意前方突發狀況。</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-rain-400 shrink-0"></span>
+            <span>因此多數國小選擇限制學生在校內使用雨傘。</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 穿雨衣的難題 -->
+      <div class="bg-paper rounded-3xl p-7 sm:p-8 shadow-card border-2 border-coat/70 flex flex-col">
+        <div class="w-12 h-12 rounded-2xl bg-coat-light text-rain-800 flex items-center justify-center mb-5">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-black text-rain-800 mb-3">穿雨衣的難題</h3>
+        <ul class="space-y-3 text-rain-800/85 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-coat-dark shrink-0"></span>
+            <span>上學時間匆忙，雨衣穿脫耗時又容易手忙腳亂。</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-coat-dark shrink-0"></span>
+            <span>淋濕後的雨衣持續滴水，導致走廊地面濕滑、弄濕書包。</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-coat-dark shrink-0"></span>
+            <span>缺乏適當收納空間，隨意放置可能阻礙其他學生通行。</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 下方改善方向補充條 -->
+    <div class="bg-rain-800 text-paper rounded-3xl p-6 sm:p-8 shadow-storybook">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="lg:max-w-sm">
+          <span class="text-coat text-xs font-bold tracking-widest uppercase">Solution Ideas</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">兼顧安全與便利的改善方向</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-coat font-black text-sm mb-1">01. 雨衣收納袋</div>
+            <p class="text-xs sm:text-sm text-rain-100 leading-relaxed">發放或設置專用收納袋，減少濕雨衣滴水與弄濕物品。</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-coat font-black text-sm mb-1">02. 固定放置區</div>
+            <p class="text-xs sm:text-sm text-rain-100 leading-relaxed">規劃雨具放置與晾乾空間，避免走道阻塞影響通行。</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-coat font-black text-sm mb-1">03. 安全宣導</div>
+            <p class="text-xs sm:text-sm text-rain-100 leading-relaxed">透過互動繪本引導思考，讓學生自然建立安全意識。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 遊戲核心特色 -->
+  <section id="features" class="bg-rain-50/90 border-y border-rain-200/70 py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase text-rain-600 bg-white px-3.5 py-1 rounded-full border border-rain-200 mb-3">
+          GAME FEATURES
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-rain-800 mb-4">
+          遊戲核心特色
+        </h2>
+        <p class="text-rain-600">
+          結合故事閱讀與互動選擇，讓安全觀念不再只是生硬的文字宣導。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 卡片 1 -->
+        <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/70 hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-coat-light flex items-center justify-center text-rain-800 mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M15 8l4 4-4 4M9 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-black text-rain-800 mb-2">2D 橫向探索</h3>
+          <p class="text-sm text-rain-600 leading-relaxed">
+            以鍵盤左右鍵或螢幕按鈕控制角色，走過熟悉的日常上學路。
+          </p>
+        </div>
+
+        <!-- 卡片 2 -->
+        <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/70 hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-rain-100 flex items-center justify-center text-rain-800 mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-black text-rain-800 mb-2">情境式選擇</h3>
+          <p class="text-sm text-rain-600 leading-relaxed">
+            在關鍵事件停下來思考，面對雨衣、人潮與積水做出自己的判斷。
+          </p>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/70 hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-coat-light flex items-center justify-center text-rain-800 mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="18" r="3" />
+              <circle cx="6" cy="6" r="3" />
+              <path d="M6 21V9a9 9 0 0 0 9 9" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-black text-rain-800 mb-2">多重分支結局</h3>
+          <p class="text-sm text-rain-600 leading-relaxed">
+            依一路上的選擇導向不同結局，直觀呈現每個行為帶來的影響。
+          </p>
+        </div>
+
+        <!-- 卡片 4 -->
+        <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/70 hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-rain-100 flex items-center justify-center text-rain-800 mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-black text-rain-800 mb-2">校園安全宣導</h3>
+          <p class="text-sm text-rain-600 leading-relaxed">
+            專為國小學生設計，也適合作為教師課堂中的雨天安全輔助教材。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 場景旅程一覽 (Storyboard Timeline) -->
+  <section id="scenes" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase text-rain-600 bg-rain-100 px-3.5 py-1 rounded-full mb-3">
+        STORYBOARD JOURNEY
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black text-rain-800 mb-4">
+        場景旅程一覽
+      </h2>
+      <p class="text-rain-600">
+        跟著主角從家中玄關出發，一步步穿越雨天的街道與校園，平安抵達教室。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 分鏡 1 -->
+      <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/80 relative overflow-hidden">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-coat text-rain-900 font-black text-sm mb-4">01</span>
+        <h3 class="text-xl font-black text-rain-800 mb-2">家中玄關</h3>
+        <p class="text-sm text-rain-600 leading-relaxed">
+          外頭下著大雨，出門前先面臨第一個選擇：要穿上黃色雨衣，還是直接出門？
+        </p>
+      </div>
+
+      <!-- 分鏡 2 -->
+      <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/80 relative overflow-hidden">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-rain-100 text-rain-800 font-black text-sm mb-4">02</span>
+        <h3 class="text-xl font-black text-rain-800 mb-2">下雨街道</h3>
+        <p class="text-sm text-rain-600 leading-relaxed">
+          穿越雨絲紛飛的街道，經過紅磚牆與電線桿，感受雨天上學的日常氛圍。
+        </p>
+      </div>
+
+      <!-- 分鏡 3 -->
+      <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/80 relative overflow-hidden">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-coat text-rain-900 font-black text-sm mb-4">03</span>
+        <h3 class="text-xl font-black text-rain-800 mb-2">校園操場</h3>
+        <p class="text-sm text-rain-600 leading-relaxed">
+          抵達雨中的操場，地面濕滑，你會選擇小心慢走，還是快速跑過？
+        </p>
+      </div>
+
+      <!-- 分鏡 4 -->
+      <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/80 relative overflow-hidden">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-coat text-rain-900 font-black text-sm mb-4">04</span>
+        <h3 class="text-xl font-black text-rain-800 mb-2">走廊奔跑人潮</h3>
+        <p class="text-sm text-rain-600 leading-relaxed">
+          進入室內走廊脫下雨衣，遇到奔跑的同學時，該放慢腳步靠邊走還是跟著奔跑？
+        </p>
+      </div>
+
+      <!-- 分鏡 5 -->
+      <div class="bg-paper rounded-3xl p-6 shadow-card border border-rain-200/80 relative overflow-hidden">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-rain-100 text-rain-800 font-black text-sm mb-4">05</span>
+        <h3 class="text-xl font-black text-rain-800 mb-2">走廊積水地面</h3>
+        <p class="text-sm text-rain-600 leading-relaxed">
+          前方出現一灘積水，選擇沿著乾燥處慢慢走，或直接踩過水窪快速通過。
+        </p>
+      </div>
+
+      <!-- 分鏡 6 -->
+      <div class="bg-paper rounded-3xl p-6 shadow-card border-2 border-coat relative overflow-hidden">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-rain-800 text-coat font-black text-sm mb-4">06</span>
+        <h3 class="text-xl font-black text-rain-800 mb-2">教室與結局</h3>
+        <p class="text-sm text-rain-600 leading-relaxed">
+          平安抵達教室！根據一路上累積的安全指數，揭曉屬於你的雨天結局與安全叮嚀。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 底部行動呼籲區塊 (Bottom CTA) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <div class="relative rounded-[2rem] bg-gradient-to-br from-rain-800 via-rain-800 to-rain-600 text-paper px-6 py-14 sm:p-16 text-center shadow-storybook overflow-hidden">
+      <!-- 裝飾圓形光暈 -->
+      <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-coat/20 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-rain-400/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <span class="inline-block text-coat font-bold text-xs sm:text-sm tracking-widest uppercase mb-3">
+          READY TO PLAY?
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4 leading-tight">
+          準備好迎接這個下雨的早晨了嗎？
+        </h2>
+        <p class="text-rain-100 text-base sm:text-lg mb-8 leading-relaxed">
+          現在就點擊下方按鈕進入互動繪本，親自走過這趟雨天上學路，看看你會迎來哪一種結局！
+        </p>
+
+        <a href="https://kikidai1208-dev.github.io/Rainy_day/" target="_blank" rel="noopener noreferrer"
+           class="cta-button inline-flex items-center justify-center gap-3 bg-coat text-rain-900 font-black text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl border-2 border-white/20 shadow-btn">
+          <span>前往《雨天誰當家？》遊戲頁面</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 頁尾 (Footer) -->
+  <footer id="about" class="bg-paper border-t border-rain-200/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div>
+        <div class="font-black text-rain-800 text-base">
+          台南應用科技大學 多媒體動畫系｜專案企劃實務作品《雨天誰當家？》
+        </div>
+        <p class="text-sm text-rain-600 mt-1">
+          指導老師：謝旻儕　｜　製作：戴毓均
+        </p>
+      </div>
+      <div class="text-sm text-rain-600">
+        <a href="https://kikidai1208-dev.github.io/Rainy_day/" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-rain-800 underline decoration-coat decoration-2 underline-offset-4 hover:text-coat-deep transition-colors">
+          直接開啟遊戲頁面
+        </a>
+        <span class="mx-2 text-rain-200">|</span>
+        <span>© 2026 雨天誰當家？</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hero 動態雨絲腳本 -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('hero-rain-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let drops = [];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = Math.max(rect.width, 320);
+        height = canvas.height = Math.max(rect.height, 400);
+        const count = Math.min(75, Math.floor(width / 18));
+        drops = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          len: 14 + Math.random() * 18,
+          speed: 3.5 + Math.random() * 3.5,
+          opacity: 0.25 + Math.random() * 0.35
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        for (const d of drops) {
+          ctx.strokeStyle = `rgba(66, 96, 122, ${d.opacity})`;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - 3.5, d.y + d.len);
+          ctx.stroke();
+
+          d.x -= 0.9;
+          d.y += d.speed;
+          if (d.y > height) {
+            d.y = -d.len - Math.random() * 20;
+            d.x = Math.random() * (width + 80);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
